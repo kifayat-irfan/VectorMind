@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VectorMind — Per-Client RAG with Page Citations</title>
+<meta name="description" content="VectorMind by Kifayat Irfan: per-client isolated RAG over company documentation, hybrid retrieval, page-accurate citations. Live browser demo over FastAPI, Vue.js and Vite docs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d5cff'/%3E%3Cpath d='M8 8l8 16L24 8h-5l-3 7-3-7z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="shell">
+ <aside class="side">
+  <div class="brand"><span class="logo">V</span><div><b>VectorMind</b><small>by Kifayat Irfan</small></div></div>
+  <p class="side-label">Workspaces · isolated indexes</p>
+  <nav id="workspaces">
+   <button class="ws-btn active" data-ws="fastapi"><span class="dot" style="--c:#0ea47a"></span><span><b>FastAPI</b><small>51 PDFs · 900 chunks</small></span><em>demo</em></button>
+   <button class="ws-btn" data-ws="vuejs"><span class="dot" style="--c:#42b883"></span><span><b>Vue.js</b><small>108 PDFs · 1,244 chunks</small></span></button>
+   <button class="ws-btn" data-ws="vite"><span class="dot" style="--c:#a855f7"></span><span><b>Vite</b><small>24 PDFs · 378 chunks</small></span></button>
+  </nav>
+  <div class="iso"><b>Per-client isolation</b><p>Each workspace is a separate index file, loaded and searched alone. A query in FastAPI can never retrieve Vue.js or Vite passages — the same isolation principle as the platform's per-company ChromaDB stores.</p></div>
+  <div class="side-stats">
+   <div><b id="statChunks">900</b><small>chunks loaded</small></div>
+   <div><b id="statPdfs">51</b><small>source PDFs</small></div>
+   <div><b>49</b><small>platform tests</small></div>
+  </div>
+  <p class="side-foot">Full platform corpus: 828 PDFs · 9,107 chunks across 5 companies. This demo bundles 3 workspaces (183 PDFs · 2,522 chunks).</p>
+  <a class="repo" href="https://github.com/kifayat-irfan/VectorMind" target="_blank" rel="noopener">View source on GitHub ↗</a>
+ </aside>
+ <main class="main">
+  <header class="top">
+   <div><h1 id="wsTitle">FastAPI workspace</h1><p id="wsSub">Demo corpus: FastAPI documentation · isolated index</p></div>
+   <div class="top-right"><span id="status" class="status loading">Loading index…</span>
+   <button id="srcToggle">Sources</button></div>
+  </header>
+  <section class="how">
+   <span><b>1</b> Hybrid retrieval in-browser (BM25 + TF-IDF, RRF fusion)</span>
+   <span><b>2</b> Extractive answer from retrieved passages only</span>
+   <span><b>3</b> Page-accurate citations for every claim</span>
+  </section>
+  <div id="samples" class="samples"></div>
+  <section id="chat" aria-live="polite"></section>
+  <form class="composer" onsubmit="return false">
+   <input id="input" type="text" placeholder="Ask this workspace's documentation…" autocomplete="off" aria-label="Your question">
+   <button id="send" type="button">Ask →</button>
+  </form>
+  <p class="fine">Static demo: no backend, no sleep screen, answers are extractive (no LLM) and labelled as such. The full VectorMind platform adds BGE embeddings, cross-encoder reranking and LLM generation (Ollama local / SenseNova hosted) behind the same citation contract.</p>
+ </main>
+ <aside class="sources-wrap"><h2>Sources</h2><div id="sources"></div></aside>
+</div>
+<script src="app.js"></script></body></html>
