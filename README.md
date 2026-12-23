@@ -442,3 +442,8 @@ reprocessing. `scripts/check_manifest.py --company ID` shows
 `scripts/reset_data.py --company ID` wipes derived state (manifest, clean
 files, checkpoint, vector store) without touching `raw_pdfs/` — re-run
 `ingest_company_pdfs.py` afterward to rebuild everything from the source PDFs.
+
+> Note: the public demo linked from the portfolio is a static Vercel build
+> (browser retrieval + citations). The Docker image above runs the full
+> Streamlit RAG application. `GROQ_API_KEY` is optional and is read from
+> your shell/`.env` by Compose — never hardcode it in `docker-compose.yml`.

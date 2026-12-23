@@ -33,7 +33,11 @@ COPY configs/ ./configs/
 COPY streamlit_app.py .
 
 # data/ is a mount point, not baked into the image — see docker-compose.yml.
-RUN mkdir -p /app/data/companies
+RUN useradd --create-home --uid 10001 app \
+    && mkdir -p /app/data/companies \
+    && chown -R app:app /app /home/app
+USER app
+ENV HOME=/home/app
 
 ENV PYTHONPATH=/app/src
 ENV RAG_OLLAMA_BASE_URL=http://ollama:11434
